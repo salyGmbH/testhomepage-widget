@@ -31,7 +31,7 @@
   header {
     position: absolute; inset: 0 0 auto 0;
     z-index: 10;
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: flex-start; justify-content: space-between;
     padding: 34px 6vw;
   }
   .logo { display: flex; flex-direction: column; align-items: center; line-height: 1; }
@@ -43,7 +43,11 @@
     font-family: 'Oswald', sans-serif;
     font-size: 11px; letter-spacing: 5px; margin-top: 8px; color: var(--muted);
   }
-  nav { display: flex; align-items: center; gap: 36px; }
+  nav { display: flex; align-items: flex-start; gap: 36px; }
+  nav a.link { height: 49px; display: flex; align-items: center; }
+  .btn-stack { display: grid; gap: 10px; }
+  .btn-stack .btn-outline { text-align: center; white-space: nowrap; line-height: 18px; background: rgba(7,13,28,.55); }
+  .btn-stack .btn-outline:hover { background: var(--gold); }
   nav a.link {
     font-family: 'Oswald', sans-serif;
     font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
@@ -241,7 +245,7 @@
   @media (max-width: 1050px) {
     nav a.link { display: none; }
     .features { position: relative; grid-template-columns: repeat(2, 1fr); }
-    .hero { padding-bottom: 60px; flex-wrap: wrap; }
+    .hero { padding-top: 310px; padding-bottom: 60px; flex-wrap: wrap; }
     .hero-wrap { display: flex; flex-direction: column; }
   }
   @media (max-width: 900px) {
@@ -277,7 +281,13 @@
         <a class="link" href="#speisekarte">Speisekarte</a>
         <a class="link" href="#reservierung">Reservierung</a>
         <a class="link" href="#kontakt">Kontakt</a>
-        <a class="btn-outline" href="#reservierung">Tisch reservieren</a>
+        <div class="btn-stack">
+          <!-- Widget-Buttons: hier die jeweiligen Widgets einbinden -->
+          <a class="btn-outline" id="btn-salyseat" href="#">Salyseat</a>
+          <a class="btn-outline" id="btn-andreas" href="#">Tisch reservieren Andreas</a>
+          <a class="btn-outline" id="btn-tino" href="#">Tisch reservieren Tino</a>
+          <a class="btn-outline" id="btn-albert" href="#">Tisch reservieren Albert</a>
+        </div>
       </nav>
     </header>
 
