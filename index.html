@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>SALYSEAT Ristorante – Italienische Leidenschaft</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    --bg: #070d1c;
+    --bg-2: #0b1428;
+    --gold: #e3ad3f;
+    --gold-soft: #d9a43a;
+    --blue: #4f86d9;
+    --text: #f2f0ea;
+    --muted: #c9ccd4;
+    --line: rgba(255,255,255,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: absolute; inset: 0 0 auto 0;
+    z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 34px 6vw;
+  }
+  .logo { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+  .logo .name {
+    font-family: 'Cinzel', serif;
+    font-size: 34px; letter-spacing: 2px; font-weight: 500;
+  }
+  .logo .sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px; letter-spacing: 5px; margin-top: 8px; color: var(--muted);
+  }
+  nav { display: flex; align-items: center; gap: 36px; }
+  nav a.link {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--text); opacity: .9; transition: color .2s;
+  }
+  nav a.link:hover { color: var(--gold); }
+  .btn-outline {
+    font-family: 'Oswald', sans-serif;
+    font-size: 14px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--gold);
+    border: 1.5px solid var(--gold);
+    padding: 14px 18px; border-radius: 2px;
+    transition: background .2s, color .2s;
+  }
+  .btn-outline:hover { background: var(--gold); color: #14100a; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 140px 6vw 200px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=80') right center / cover no-repeat;
+    filter: brightness(.55) saturate(1.05);
+  }
+  .hero-bg::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, var(--bg) 0%, rgba(7,13,28,.92) 30%, rgba(7,13,28,.35) 60%, rgba(7,13,28,.15) 100%),
+      linear-gradient(0deg, var(--bg) 0%, rgba(7,13,28,0) 35%);
+  }
+  /* warm pendant-lamp glows */
+  .lamp {
+    position: absolute; top: 0; width: 2px; background: rgba(255,255,255,.08);
+  }
+  .lamp::after {
+    content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 72px; height: 18px; border-radius: 50% 50% 8px 8px / 100% 100% 8px 8px;
+    background: linear-gradient(#5a3a16, #2b1c0b);
+    box-shadow: 0 14px 40px 14px rgba(255,170,70,.35), 0 6px 10px rgba(255,190,100,.7);
+  }
+  .lamp.l1 { left: 66%; height: 22%; }
+  .lamp.l2 { left: 86%; height: 30%; }
+
+  .hero-content { position: relative; z-index: 2; max-width: 620px; }
+  .hero h1 {
+    font-family: 'Cinzel', serif; font-weight: 500;
+    font-size: clamp(42px, 5.4vw, 78px);
+    line-height: 1.08; letter-spacing: 1px;
+    text-shadow: 0 2px 20px rgba(0,0,0,.5);
+  }
+  .hero .script {
+    font-family: 'Great Vibes', cursive;
+    color: var(--blue);
+    font-size: clamp(40px, 4.6vw, 66px);
+    margin-top: 8px;
+  }
+  .hero p {
+    font-size: clamp(17px, 1.5vw, 22px);
+    line-height: 1.6; color: var(--muted);
+    margin: 28px 0 40px;
+  }
+  .btn-gold {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 17px; letter-spacing: 1px; text-transform: uppercase;
+    background: transparent;
+    color: var(--gold);
+    border: 1.5px solid var(--gold);
+    padding: 18px 30px; border-radius: 2px;
+    transition: background .2s, color .2s;
+  }
+  .btn-gold:hover { background: var(--gold); color: #14100a; }
+
+  /* ---------- Feature bar ---------- */
+  .features {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: linear-gradient(180deg, rgba(14,26,52,.92), rgba(10,19,40,.98));
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  .feature {
+    display: flex; align-items: center; gap: 20px;
+    padding: 38px 3vw;
+    position: relative;
+    transition: background .2s;
+  }
+  .feature:hover { background: rgba(255,255,255,.03); }
+  .feature + .feature::before {
+    content: ""; position: absolute; left: 0; top: 24%; bottom: 24%;
+    width: 1px; background: var(--line);
+  }
+  .feature svg { width: 44px; height: 44px; flex-shrink: 0; }
+  .feature span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px; letter-spacing: 1px; text-transform: uppercase; line-height: 1.5;
+  }
+  .ic-blue { stroke: var(--blue); }
+  .ic-white { stroke: var(--text); }
+
+  /* ---------- Sections ---------- */
+  section.block { padding: 120px 6vw; border-top: 1px solid var(--line); }
+  section.block.alt { background: var(--bg-2); }
+  .eyebrow {
+    font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+  }
+  h2 {
+    font-family: 'Cinzel', serif; font-weight: 500;
+    font-size: clamp(32px, 3.6vw, 50px); letter-spacing: 1px; line-height: 1.15;
+  }
+  h2 .script { font-family: 'Great Vibes', cursive; color: var(--blue); font-size: 1.15em; letter-spacing: 0; }
+  .lead { color: var(--muted); font-size: 18px; line-height: 1.75; margin-top: 22px; }
+  .container { max-width: 1180px; margin: 0 auto; }
+  .center { text-align: center; }
+  .center .lead { max-width: 680px; margin-left: auto; margin-right: auto; }
+
+  /* Über uns */
+  .about { display: grid; grid-template-columns: 1.05fr 1fr; gap: 80px; align-items: center; }
+  .about-img {
+    aspect-ratio: 4/5; border-radius: 2px; position: relative; overflow: hidden;
+    background: url('https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1200&q=80') center/cover, linear-gradient(135deg, #1a2440, #0b1428);
+    box-shadow: 0 30px 60px rgba(0,0,0,.45);
+  }
+  .about-img::after { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(227,173,63,.45); }
+  .stats { display: flex; gap: 48px; margin-top: 44px; }
+  .stat b { display: block; font-family: 'Cinzel', serif; font-size: 40px; color: var(--gold); font-weight: 500; }
+  .stat small { font-family: 'Oswald', sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-size: 12px; }
+  .signature { font-family: 'Great Vibes', cursive; font-size: 38px; color: var(--blue); margin-top: 36px; }
+
+  /* Speisekarte */
+  .menu-tabs { display: flex; justify-content: center; gap: 10px; margin: 48px 0 56px; flex-wrap: wrap; }
+  .menu-tabs button {
+    font-family: 'Oswald', sans-serif; font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+    background: none; color: var(--muted); border: 1px solid var(--line); padding: 12px 22px; cursor: pointer;
+    transition: all .2s;
+  }
+  .menu-tabs button.active, .menu-tabs button:hover { color: var(--gold); border-color: var(--gold); }
+  .menu-list { display: none; grid-template-columns: 1fr 1fr; gap: 34px 80px; }
+  .menu-list.active { display: grid; }
+  .dish-top { display: flex; align-items: baseline; gap: 12px; }
+  .dish-top h3 { font-family: 'Cinzel', serif; font-weight: 500; font-size: 20px; letter-spacing: .5px; }
+  .dish-top .dots { flex: 1; border-bottom: 1px dotted rgba(255,255,255,.25); transform: translateY(-5px); }
+  .dish-top .price { font-family: 'Oswald', sans-serif; color: var(--gold); font-size: 18px; }
+  .dish p { color: var(--muted); font-size: 15px; line-height: 1.6; margin-top: 6px; }
+  .tag { font-family: 'Oswald', sans-serif; font-size: 10px; letter-spacing: 1.5px; color: var(--blue); border: 1px solid var(--blue); padding: 2px 6px; margin-left: 6px; vertical-align: middle; }
+
+  /* Events */
+  .events { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+  .event { background: rgba(255,255,255,.03); border: 1px solid var(--line); padding: 36px 32px; transition: border-color .2s, transform .2s; }
+  .event:hover { border-color: rgba(227,173,63,.6); transform: translateY(-4px); }
+  .event .date { display: flex; align-items: baseline; gap: 10px; color: var(--gold); }
+  .event .date b { font-family: 'Cinzel', serif; font-size: 46px; font-weight: 500; line-height: 1; }
+  .event .date span { font-family: 'Oswald', sans-serif; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; }
+  .event h3 { font-family: 'Cinzel', serif; font-weight: 500; font-size: 22px; margin: 22px 0 10px; }
+  .event p { color: var(--muted); line-height: 1.65; font-size: 15px; }
+  .event .more { display: inline-block; margin-top: 20px; font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); }
+
+  /* Reservierung */
+  .res-hints { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px 40px; margin: 36px 0 48px; }
+  .res-hints li { list-style: none; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 15px; }
+  .res-hints li::before { content: "◆"; color: var(--gold); font-size: 9px; }
+
+  /* Kontakt */
+  .contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 56px; }
+  .contact-card { border-top: 1px solid var(--gold); padding-top: 26px; }
+  .contact-card h3 { font-family: 'Oswald', sans-serif; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; font-size: 15px; color: var(--gold); margin-bottom: 16px; }
+  .contact-card p, .contact-card td { color: var(--muted); line-height: 1.8; font-size: 16px; }
+  .contact-card td:first-child { padding-right: 24px; color: var(--text); }
+  .map {
+    margin-top: 60px; height: 320px; border: 1px solid var(--line); position: relative; overflow: hidden;
+    background:
+      linear-gradient(rgba(79,134,217,.08) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, rgba(79,134,217,.08) 1px, transparent 1px) 0 0/40px 40px,
+      radial-gradient(circle at 50% 50%, #12203f, #070d1c 70%);
+  }
+  .map::before { content: ""; position: absolute; left: 0; right: 0; top: 55%; height: 14px; background: rgba(255,255,255,.05); transform: rotate(-8deg); }
+  .map::after { content: ""; position: absolute; top: 0; bottom: 0; left: 38%; width: 10px; background: rgba(255,255,255,.04); transform: rotate(12deg); }
+  .map .pin { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); text-align: center; z-index: 2; }
+  .map .pin svg { width: 46px; height: 46px; stroke: var(--gold); filter: drop-shadow(0 0 14px rgba(227,173,63,.6)); }
+  .map .pin span { display: block; font-family: 'Cinzel', serif; font-size: 15px; margin-top: 4px; }
+
+  footer { border-top: 1px solid var(--line); padding: 50px 6vw; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 14px; }
+  footer .logo .name { font-size: 24px; }
+
+  /* ---------- Responsive ---------- */
+  .menu-toggle { display: none; background: none; border: 0; color: var(--text); font-size: 28px; cursor: pointer; }
+  @media (max-width: 1050px) {
+    nav a.link { display: none; }
+    .features { position: relative; grid-template-columns: repeat(2, 1fr); }
+    .hero { padding-bottom: 60px; flex-wrap: wrap; }
+    .hero-wrap { display: flex; flex-direction: column; }
+  }
+  @media (max-width: 900px) {
+    .about { grid-template-columns: 1fr; gap: 50px; }
+    .menu-list, .events, .contact { grid-template-columns: 1fr; }
+    section.block { padding: 90px 6vw; }
+  }
+  @media (max-width: 600px) {
+    header { padding: 24px 5vw; }
+    .logo .name { font-size: 26px; }
+    .btn-outline { padding: 10px 12px; font-size: 12px; }
+    .features { grid-template-columns: 1fr; }
+    .feature + .feature::before { left: 10%; right: 10%; top: 0; bottom: auto; width: auto; height: 1px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero-wrap">
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="lamp l1"></div>
+    <div class="lamp l2"></div>
+
+    <header>
+      <a href="#home" class="logo">
+        <span class="name">SALYSEAT</span>
+        <span class="sub">RISTORANTE</span>
+      </a>
+      <nav>
+        <a class="link" href="#home">Home</a>
+        <a class="link" href="#ueber-uns">Über uns</a>
+        <a class="link" href="#speisekarte">Speisekarte</a>
+        <a class="link" href="#reservierung">Reservierung</a>
+        <a class="link" href="#kontakt">Kontakt</a>
+        <a class="btn-outline" href="#reservierung">Tisch reservieren</a>
+      </nav>
+    </header>
+
+    <div class="hero-content">
+      <h1>ITALIENISCHE<br>LEIDENSCHAFT</h1>
+      <div class="script">Digital Erleben.</div>
+      <p>Exklusive Küche. Echtes Ambiente.<br>Jetzt online Tisch reservieren.</p>
+      <a class="btn-gold" href="#reservierung">Tisch reservieren</a>
+    </div>
+  </section>
+
+  <div class="features">
+    <a class="feature" href="#reservierung">
+      <svg viewBox="0 0 48 48" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="ic-blue">
+        <rect x="6" y="10" width="36" height="32" rx="3"/>
+        <path d="M6 18h36M15 6v8M33 6v8"/>
+        <path d="M17 34l5-6 4 3 5-6" />
+        <circle cx="31" cy="25" r="1.2" fill="currentColor"/>
+      </svg>
+      <span>Online<br>Reservieren</span>
+    </a>
+    <a class="feature" href="#speisekarte">
+      <svg viewBox="0 0 48 48" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="ic-white">
+        <rect x="10" y="7" width="28" height="36" rx="2"/>
+        <path d="M18 4v6M30 4v6"/>
+        <path d="M16 19h3M23 19h9M16 26h3M23 26h9M16 33h3M23 33h9"/>
+      </svg>
+      <span>Speisekarte<br>Entdecken</span>
+    </a>
+    <a class="feature" href="#events">
+      <svg viewBox="0 0 48 48" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="ic-white">
+        <path d="M24 5c-6 0-11 4-11 10 0 3 1 5 3 7-3 2-5 5-5 9 0 7 6 12 13 12s13-5 13-12c0-4-2-7-5-9 2-2 3-4 3-7 0-6-5-10-11-10z"/>
+        <path d="M19 15c1.5-2 3-3 5-3s3.5 1 5 3" />
+        <circle cx="24" cy="31" r="4" class="ic-blue" stroke="#4f86d9"/>
+      </svg>
+      <span>Events &amp;<br>Aktuelles</span>
+    </a>
+    <a class="feature" href="#kontakt">
+      <svg viewBox="0 0 48 48" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="ic-blue">
+        <path d="M24 44s-14-13-14-24a14 14 0 0 1 28 0c0 11-14 24-14 24z"/>
+        <circle cx="24" cy="20" r="5"/>
+      </svg>
+      <span>Kontakt &amp;<br>Öffnungszeiten</span>
+    </a>
+  </div>
+</div>
+
+<!-- ================= ÜBER UNS ================= -->
+<section class="block" id="ueber-uns">
+  <div class="container about">
+    <div class="about-img" role="img" aria-label="Küchenchef bei der Arbeit"></div>
+    <div>
+      <div class="eyebrow">Über uns</div>
+      <h2>Tradition trifft <span class="script">Moderne</span></h2>
+      <p class="lead">Seit 2009 bringt SALYSEAT den Geschmack Italiens mitten in die Stadt. Unsere Pasta wird jeden Morgen von Hand gemacht, unsere Tomaten kommen aus Kampanien und unser Olivenöl von einem kleinen Familienbetrieb in Apulien.</p>
+      <p class="lead">Bei uns sollen Sie sich fühlen wie bei Freunden in Italien: bei Kerzenlicht, gutem Wein und Gerichten, die mit Zeit und Liebe gekocht werden.</p>
+      <div class="stats">
+        <div class="stat"><b>17</b><small>Jahre</small></div>
+        <div class="stat"><b>120+</b><small>Weine</small></div>
+        <div class="stat"><b>4.9</b><small>Bewertung</small></div>
+      </div>
+      <div class="signature">Marco Bellini, Küchenchef</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SPEISEKARTE ================= -->
+<section class="block alt" id="speisekarte">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">Speisekarte</div>
+      <h2>Aus unserer <span class="script">Küche</span></h2>
+      <p class="lead">Saisonal, frisch und mit Leidenschaft zubereitet. Fragen Sie gern nach unserer Tagesempfehlung.</p>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="active" data-menu="antipasti">Antipasti</button>
+      <button data-menu="primi">Pasta &amp; Risotto</button>
+      <button data-menu="secondi">Hauptgerichte</button>
+      <button data-menu="dolci">Dolci</button>
+    </div>
+
+    <div class="menu-list active" id="antipasti">
+      <div class="dish"><div class="dish-top"><h3>Burrata Pugliese</h3><span class="dots"></span><span class="price">14,50</span></div><p>Cremige Burrata, Kirschtomaten, Basilikumöl, geröstetes Brot</p></div>
+      <div class="dish"><div class="dish-top"><h3>Vitello Tonnato</h3><span class="dots"></span><span class="price">16,00</span></div><p>Zartes Kalbfleisch, Thunfischcreme, Kapernäpfel</p></div>
+      <div class="dish"><div class="dish-top"><h3>Carpaccio di Manzo</h3><span class="dots"></span><span class="price">15,50</span></div><p>Rinderfilet, Rucola, Parmigiano, Trüffelöl</p></div>
+      <div class="dish"><div class="dish-top"><h3>Bruschetta Classica <span class="tag">VEGAN</span></h3><span class="dots"></span><span class="price">9,50</span></div><p>Geröstetes Ciabatta, Tomaten, Knoblauch, Oregano</p></div>
+    </div>
+    <div class="menu-list" id="primi">
+      <div class="dish"><div class="dish-top"><h3>Tagliatelle al Tartufo</h3><span class="dots"></span><span class="price">24,00</span></div><p>Hausgemachte Bandnudeln, schwarzer Trüffel, Butter, Parmigiano</p></div>
+      <div class="dish"><div class="dish-top"><h3>Spaghetti alle Vongole</h3><span class="dots"></span><span class="price">21,50</span></div><p>Venusmuscheln, Weißwein, Knoblauch, Petersilie</p></div>
+      <div class="dish"><div class="dish-top"><h3>Risotto ai Funghi <span class="tag">VEGGIE</span></h3><span class="dots"></span><span class="price">19,50</span></div><p>Carnaroli-Reis, Steinpilze, Thymian, Pecorino</p></div>
+      <div class="dish"><div class="dish-top"><h3>Ravioli di Ricotta <span class="tag">VEGGIE</span></h3><span class="dots"></span><span class="price">18,00</span></div><p>Ricotta und Spinat, Salbeibutter, Pinienkerne</p></div>
+    </div>
+    <div class="menu-list" id="secondi">
+      <div class="dish"><div class="dish-top"><h3>Filetto di Manzo</h3><span class="dots"></span><span class="price">36,00</span></div><p>Rinderfilet, Barolo-Jus, Rosmarinkartoffeln</p></div>
+      <div class="dish"><div class="dish-top"><h3>Branzino al Forno</h3><span class="dots"></span><span class="price">29,50</span></div><p>Wolfsbarsch aus dem Ofen, Zitrone, Kapern, Gemüse</p></div>
+      <div class="dish"><div class="dish-top"><h3>Saltimbocca alla Romana</h3><span class="dots"></span><span class="price">27,00</span></div><p>Kalbsschnitzel, Parmaschinken, Salbei, Weißweinsauce</p></div>
+      <div class="dish"><div class="dish-top"><h3>Melanzane alla Parmigiana <span class="tag">VEGGIE</span></h3><span class="dots"></span><span class="price">21,00</span></div><p>Auberginen, Tomatensauce, Mozzarella, Basilikum</p></div>
+    </div>
+    <div class="menu-list" id="dolci">
+      <div class="dish"><div class="dish-top"><h3>Tiramisù della Casa</h3><span class="dots"></span><span class="price">9,00</span></div><p>Nach dem Rezept der Nonna, mit Espresso und Mascarpone</p></div>
+      <div class="dish"><div class="dish-top"><h3>Panna Cotta</h3><span class="dots"></span><span class="price">8,50</span></div><p>Vanille, Beerenragout, Minze</p></div>
+      <div class="dish"><div class="dish-top"><h3>Cannoli Siciliani</h3><span class="dots"></span><span class="price">8,00</span></div><p>Knusprige Röllchen, Ricottacreme, Pistazien</p></div>
+      <div class="dish"><div class="dish-top"><h3>Affogato al Caffè</h3><span class="dots"></span><span class="price">7,50</span></div><p>Vanilleeis, heißer Espresso, Amaretto nach Wunsch</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section class="block" id="events">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">Events &amp; Aktuelles</div>
+      <h2>Besondere <span class="script">Abende</span></h2>
+    </div>
+    <div class="events">
+      <div class="event">
+        <div class="date"><b>10</b><span>Januar</span></div>
+        <h3>Weinabend Toskana</h3>
+        <p>Fünf Weine aus der Toskana, begleitet von einem Vier-Gänge-Menü. Mit unserem Sommelier.</p>
+        <a class="more" href="#reservierung">Platz sichern →</a>
+      </div>
+      <div class="event">
+        <div class="date"><b>24</b><span>Januar</span></div>
+        <h3>Live Jazz &amp; Pasta</h3>
+        <p>Entspannte Live-Musik vom Trio Notte Blu und dazu frische Pasta vom Buffet.</p>
+        <a class="more" href="#reservierung">Platz sichern →</a>
+      </div>
+      <div class="event">
+        <div class="date"><b>14</b><span>Februar</span></div>
+        <h3>Valentinsmenü</h3>
+        <p>Ein romantisches Menü für Zwei bei Kerzenlicht, inklusive Glas Prosecco zur Begrüßung.</p>
+        <a class="more" href="#reservierung">Platz sichern →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESERVIERUNG ================= -->
+<section class="block alt" id="reservierung">
+  <div class="container center">
+    <div class="eyebrow">Reservierung</div>
+    <h2>Ihr Tisch <span class="script">wartet</span></h2>
+    <p class="lead">Reservieren Sie in wenigen Sekunden online. Wir bestätigen Ihre Anfrage per E-Mail.</p>
+    <ul class="res-hints">
+      <li>Bis 30 Minuten vorher möglich</li>
+      <li>Gruppen ab 8 Personen bitte telefonisch</li>
+      <li>Wir halten Ihren Tisch 15 Minuten frei</li>
+    </ul>
+    <!-- Hier wird das Reservierungs-Widget eingebunden -->
+    <a class="btn-gold" id="reservierung-button" href="#reservierung">Tisch reservieren</a>
+  </div>
+</section>
+
+<!-- ================= KONTAKT ================= -->
+<section class="block" id="kontakt">
+  <div class="container">
+    <div class="center">
+      <div class="eyebrow">Kontakt &amp; Öffnungszeiten</div>
+      <h2>Wir freuen uns auf <span class="script">Sie</span></h2>
+    </div>
+    <div class="contact">
+      <div class="contact-card">
+        <h3>Adresse</h3>
+        <p>SALYSEAT Ristorante<br>Via Roma Straße 12<br>10115 Berlin</p>
+      </div>
+      <div class="contact-card">
+        <h3>Öffnungszeiten</h3>
+        <table>
+          <tr><td>Mo</td><td>Ruhetag</td></tr>
+          <tr><td>Di – Do</td><td>17:30 – 23:00</td></tr>
+          <tr><td>Fr – Sa</td><td>17:30 – 00:00</td></tr>
+          <tr><td>So</td><td>12:00 – 22:00</td></tr>
+        </table>
+      </div>
+      <div class="contact-card">
+        <h3>Kontakt</h3>
+        <p>Telefon: 030 123 456 78<br>E-Mail: info@salyseat.de<br>Instagram: @salyseat</p>
+      </div>
+    </div>
+    <div class="map">
+      <div class="pin">
+        <svg viewBox="0 0 48 48" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44s-14-13-14-24a14 14 0 0 1 28 0c0 11-14 24-14 24z"/><circle cx="24" cy="20" r="5"/></svg>
+        <span>SALYSEAT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#home" class="logo">
+    <span class="name">SALYSEAT</span>
+    <span class="sub">RISTORANTE</span>
+  </a>
+  <span>© 2026 SALYSEAT Ristorante · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+</footer>
+
+<script>
+  // Speisekarte-Reiter
+  document.querySelectorAll('.menu-tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tabs button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.menu-list').forEach(l => l.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.menu).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
