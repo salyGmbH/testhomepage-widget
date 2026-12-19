@@ -283,10 +283,10 @@
         <a class="link" href="#kontakt">Kontakt</a>
         <div class="btn-stack">
           <!-- Widget-Buttons: hier die jeweiligen Widgets einbinden -->
-          <a class="btn-outline" id="btn-salyseat" href="#">Salyseat</a>
+          <a class="btn-outline" id="btn-salyseat" href="https://widget.salyseat.com/?key=2f2590f0499c475fece2bae2253f4878048385ab195b9a90" target="_blank" rel="noopener" data-widget-key="2f2590f0499c475fece2bae2253f4878048385ab195b9a90">Salyseat</a>
           <a class="btn-outline" id="btn-andreas" href="#">Tisch reservieren Andreas</a>
           <a class="btn-outline" id="btn-tino" href="#">Tisch reservieren Tino</a>
-          <a class="btn-outline" id="btn-albert" href="#">Tisch reservieren Albert</a>
+          <a class="btn-outline" id="btn-albert" href="https://widget.salyseat.com/?key=7f8b50fb9507f65f2879929b0aa83f241f4800670d68de09" target="_blank" rel="noopener" data-widget-key="7f8b50fb9507f65f2879929b0aa83f241f4800670d68de09">Tisch reservieren Albert</a>
         </div>
       </nav>
     </header>
@@ -295,12 +295,12 @@
       <h1>ITALIENISCHE<br>LEIDENSCHAFT</h1>
       <div class="script">Digital Erleben.</div>
       <p>Exklusive Küche. Echtes Ambiente.<br>Jetzt online Tisch reservieren.</p>
-      <a class="btn-gold" href="#reservierung">Tisch reservieren</a>
+      <a class="btn-gold" href="https://widget.salyseat.com/?key=2f2590f0499c475fece2bae2253f4878048385ab195b9a90" target="_blank" rel="noopener" data-widget-key="2f2590f0499c475fece2bae2253f4878048385ab195b9a90">Tisch reservieren</a>
     </div>
   </section>
 
   <div class="features">
-    <a class="feature" href="#reservierung">
+    <a class="feature" href="https://widget.salyseat.com/?key=2f2590f0499c475fece2bae2253f4878048385ab195b9a90" target="_blank" rel="noopener" data-widget-key="2f2590f0499c475fece2bae2253f4878048385ab195b9a90">
       <svg viewBox="0 0 48 48" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="ic-blue">
         <rect x="6" y="10" width="36" height="32" rx="3"/>
         <path d="M6 18h36M15 6v8M33 6v8"/>
@@ -438,8 +438,7 @@
       <li>Gruppen ab 8 Personen bitte telefonisch</li>
       <li>Wir halten Ihren Tisch 15 Minuten frei</li>
     </ul>
-    <!-- Hier wird das Reservierungs-Widget eingebunden -->
-    <a class="btn-gold" id="reservierung-button" href="#reservierung">Tisch reservieren</a>
+    <a class="btn-gold" id="reservierung-button" href="https://widget.salyseat.com/?key=2f2590f0499c475fece2bae2253f4878048385ab195b9a90" target="_blank" rel="noopener" data-widget-key="2f2590f0499c475fece2bae2253f4878048385ab195b9a90">Tisch reservieren</a>
   </div>
 </section>
 
@@ -486,6 +485,22 @@
   <span>© 2026 SALYSEAT Ristorante · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
 </footer>
 
+<!-- salyseat Widgets (Popup ohne eigenen Button; geöffnet über unsere Buttons) -->
+<script src="https://widget.salyseat.com/embed.js" data-key="2f2590f0499c475fece2bae2253f4878048385ab195b9a90" data-button="none" async></script>
+<script src="https://widget.salyseat.com/embed.js" data-key="7f8b50fb9507f65f2879929b0aa83f241f4800670d68de09" data-button="none" async></script>
+<script>
+  // embed.js kennt pro Seite nur EIN Buchungs-Widget (das zuletzt geladene gewinnt).
+  // Damit Salyseat und Albert trotzdem jeweils ihr eigenes Widget öffnen,
+  // setzen wir vor jedem Öffnen die Adresse passend zum geklickten Button.
+  // Ist embed.js nicht geladen, öffnet der Link das Widget in einem neuen Tab.
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-widget-key]');
+    if (!el || !window.salyseatWidget) return;
+    e.preventDefault();
+    window.salyseatWidget.register('booking', 'https://widget.salyseat.com/?key=' + el.getAttribute('data-widget-key'));
+    window.salyseatWidget.open('booking');
+  });
+</script>
 <script>
   // Speisekarte-Reiter
   document.querySelectorAll('.menu-tabs button').forEach(btn => {
