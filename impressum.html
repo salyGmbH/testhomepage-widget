@@ -92,16 +92,19 @@
 <script src="https://widget.salyseat.com/embed.js" data-key="2f2590f0499c475fece2bae2253f4878048385ab195b9a90" data-button="none" async></script>
 <script src="https://widget.salyseat.com/embed.js" data-key="7f8b50fb9507f65f2879929b0aa83f241f4800670d68de09" data-button="none" async></script>
 <script>
-  // embed.js kennt pro Seite nur EIN Buchungs-Widget (das zuletzt geladene gewinnt).
-  // Damit Salyseat und Albert trotzdem jeweils ihr eigenes Widget öffnen,
-  // setzen wir vor jedem Öffnen die Adresse passend zum geklickten Button.
+  // embed.js kennt pro Seite nur EIN Buchungs-Widget: Das Popup lädt immer den
+  // Schlüssel des embed.js, das zuerst geladen wurde. Damit Salyseat und Albert
+  // trotzdem jeweils ihr eigenes Widget öffnen, setzen wir nach dem Öffnen die
+  // Adresse passend zum geklickten Button.
   // Ist embed.js nicht geladen, öffnet der Link das Widget in einem neuen Tab.
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-widget-key]');
     if (!el || !window.salyseatWidget) return;
     e.preventDefault();
-    window.salyseatWidget.register('booking', 'https://widget.salyseat.com/?key=' + el.getAttribute('data-widget-key'));
     window.salyseatWidget.open('booking');
+    var frame = document.querySelector('[role="dialog"] iframe');
+    var url = 'https://widget.salyseat.com/?key=' + el.getAttribute('data-widget-key');
+    if (frame && frame.src !== url) frame.src = url;
   });
 </script>
 
